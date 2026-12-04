@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact boot</title>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
+</head>
+<body>
+    <h1 class="h-4 p-2 m-2 text-center" >Contact Book</h1>
+    <div class="p-2  gap-3">
+        <form method="get">
+            <input type="text" name="q" value="{{ query }}" placeholder="Search for the name or phone">
+            <button type="submit" >Search</button>
+            <a href="/">Reset</a>
+            <a href="/save-json/">Save to Json</a>
+        </form>
+
+        <h2>Add Contact</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="text" name="phone" placeholder="Phone" required>
+            <input type="email" name="email" placeholder="Email" >
+            <button type="submit">Add</button>
+        </form>
+    </div>
+    <div>
+        <h2>Contacts</h2>
+        <ul>
+            {% for c in contacts %}
+            <li>
+                <strong>{{c.name}}</strong> - {{c.phone}}
+                {% if c.email %}({{c.email}}){% endif %}
+                <form method="post" action="{% url 'delete_contact' c.pk %}">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+            </li>
+            {% empty %}
+                <li>No contact found </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
