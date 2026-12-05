@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact boot</title>
-    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
+<body class="[&_button]:px-4 [&_button]:py-2 [&_button]:rounded-lg [&_button]:bg-blue-600 [&_button]:text-white [&_button]:hover:bg-blue-700">
     <h1 class="h-4 p-2 m-2 text-center" >Contact Book</h1>
-    <div class="p-2  gap-3">
-        <form method="get">
+    <div class="p-2  ">
+        <form method="get" class="flex flex-col gap-4">
             <input type="text" name="q" value="{{ query }}" placeholder="Search for the name or phone">
             <button type="submit" >Search</button>
             <a href="/">Reset</a>
@@ -17,7 +17,7 @@
         </form>
 
         <h2>Add Contact</h2>
-        <form method="post">
+        <form method="post" class="flex flex-col gap-3 [&_input]:border [&_input]:p-2 [&_input]:border-grey-600">
             {% csrf_token %}
             <input type="text" name="name" placeholder="Name" required>
             <input type="text" name="phone" placeholder="Phone" required>
