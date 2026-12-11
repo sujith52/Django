@@ -16,9 +16,10 @@ posts = [
 
 def home(req):
     context = {
-        'posts': posts
+        'posts': posts,
+        'title': 'A hello by sujith kumar'
     }
-    return render(req, 'blog/home.html', context)
+    return render(req, 'blog/home.html', context, )
 
 
 def about(r):

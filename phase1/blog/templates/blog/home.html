@@ -1,17 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <title>Home page !</title>
-</head>
-<body class=" bg-blue-200 ">
-    <h1 class="p-4 m-1 text-6xl">Hello home bro !</h1>
+
+{% extends "blog/base.html" %}
+{% block content %}
     {% for post in posts %}
-        <h3>{{ post.title }}</h3>
-        <h4>{{post.date}}</h4>
-        <p><i>{{ post.author }}</i></p>
+        <article class="media content-section">
+          <div class="media-body">
+            <div class="article-metadata">
+              <a class="mr-2" href="#">{{ post.author }}</a>
+              <small class="text-muted">{{ post.date }}</small>
+            </div>
+            <h2><a class="article-title" href="#">{{ post.title }}</a></h2>
+            <!-- <p class="article-content">{{ post.content }}</p> -->
+          </div>
+        </article>
     {% endfor %}
-</body>
-</html>
+{% endblock content %}
