@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from .models import Post
 
 posts = [
     {
@@ -16,7 +17,7 @@ posts = [
 
 def home(req):
     context = {
-        'posts': posts,
+        'posts': Post.objects.all(),
         'title': 'A hello by sujith kumar'
     }
     return render(req, 'blog/home.html', context, )
