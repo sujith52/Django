@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from .models import Post
 
 posts = [
@@ -25,3 +25,25 @@ def home(req):
 
 def about(r):
     return render(r, 'blog/about.html')
+
+def five_views(req):
+    return HttpResponse('<h1>hello views !</h1>')
+
+def json_string(req):
+    mains = [ 
+        {
+            'name': 'sujith',
+            'age': 22
+        },
+        {
+            'name': 'sreeja',
+            'age': 22
+        }
+    ]
+    return JsonResponse({'users': mains})
+
+def name(req,na):
+    return HttpResponse(f'<h1>hello {na}</h1>')
+
+def number(req, num):
+    return HttpResponse(f'<h2>Hello bro your number is {num}</h2>')
