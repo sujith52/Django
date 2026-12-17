@@ -17,9 +17,9 @@
 - Client-server idea: what a backend does and what a database does
 
 **Tasks:**
-- [ ] Create a venv, install Django, push an empty repo to GitHub
-- [ ] Write a Python script with a class and a decorator
-- [ ] Explain the request-response cycle in your own words (write 5 lines)
+- [x] Create a venv, install Django, push an empty repo to GitHub
+- [x] Write a Python script with a class and a decorator
+- [x] Explain the request-response cycle in your own words (write 5 lines)
 
 **Mini project:** CLI contact book in Python (add, search, delete, save to JSON)
 
@@ -38,10 +38,10 @@
 - Environment variables with `python-decouple` or `django-environ` (hide `SECRET_KEY`)
 
 **Tasks:**
-- [ ] Create a project with 2 apps (`core`, `blog`)
-- [ ] Write 5 views that return plain text, HTML string, and JSON
-- [ ] Use URL parameters: `/post/5/`, `/user/sujith/`
-- [ ] Move `SECRET_KEY` and `DEBUG` into a `.env` file
+- [x] Create a project with 2 apps (`core`, `blog`)
+- [x] Write 5 views that return plain text, HTML string, and JSON
+- [x] Use URL parameters: `/post/5/`, `/user/sujith/`
+- [x] Move `SECRET_KEY` and `DEBUG` into a `.env` file
 
 **Projects:**
 1. "Hello Django" site with Home, About, Contact routes
