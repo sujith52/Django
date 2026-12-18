@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div>
+    {% for r in recipies %}
+        <h2>{{r.title}}</h2>
+        <p>preparation time : {{r.prep_time}}, Cooking time : {{r.cook_time}}, Servings : {{r.servings}}</p>
+        <p>{{r.category}}, <br>{{r.summary}}</p>
+        <ol>
+            <h3>Ingredients:</h3>
+            {% for i in r.ingredients %}
+                <li>{{i}}</li>
+            {% endfor %}
+        </ol>
+        <ul>
+            <h3>Steps:</h3>
+            {% for s in r.steps %}
+                <strong>
+                    <li>{{s}}</li>
+                </strong>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+</div>
+{% endblock %}

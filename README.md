@@ -60,10 +60,10 @@
 - Custom 404 page
 
 **Tasks:**
-- [ ] Build `base.html` with navbar and footer, extend it in 3 pages
-- [ ] Render a list of items passed from a view (hardcoded list first)
-- [ ] Add custom CSS and an image through static files
-- [ ] Create a custom 404 template
+- [x] Build `base.html` with navbar and footer, extend it in 3 pages
+- [x] Render a list of items passed from a view (hardcoded list first)
+- [x] Add custom CSS and an image through static files
+- [x] Create a custom 404 template
 
 **Projects:**
 1. Personal portfolio site (Home, Projects, Contact), static data only

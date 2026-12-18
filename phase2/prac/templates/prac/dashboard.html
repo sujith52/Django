@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div>
+    <h1>Hello bro !</h1>
+    <h2>{{ user.name }}</h2>
+    <h2>{{user.role}}</h2>
+    <div>
+        {% if user.role == "full stack developer" %}
+            <span>Building mode</span>
+        {% elif user.role == "guest" %}
+            <span>just read</span>
+        {% elif user.role == "admin" %}
+            <span>Editing everything !</span>
+        {% endif %}
+    </div>
+    <div>
+        <ul>
+            {% for p in posts %}
+            <li>
+                <strong>{{forloop.counter}} &nbsp; {{p.title}}</strong>
+            </li>
+            {% empty %}
+                <li>No post was available</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div>
+        <p>published : {{published_on| date:"d M Y"}}</p>
+        <p>bio : {{bio | default:"No bio has been added yet"}}</p>
+        <p>Summary : {{summary | truncatewords:6}}</p>
+    </div>
+</div>
+{% endblock %}

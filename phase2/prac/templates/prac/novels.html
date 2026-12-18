@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Novel list</h2>
+<ul class="backgrounds">
+    {% for n in novels %}
+    <li>{{n}}</li>
+    {% endfor %}
+</ul>
+<div>
+    <img src="{% static 'prac/images/image.png' %}" alt="Emperor li qinyue" width="150px">
+</div>
+{% endblock %}
