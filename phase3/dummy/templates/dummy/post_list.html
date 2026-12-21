@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Jai babu</h1>
+    {% for p in posts %}
+    <ul>
+        <strong>
+            <li>{{p.title}}</li>
+        </strong>
+        <p>{{p.body}}</p>
+        <p>{{p.views}}</p>
+        <p>{{p.created_at}}</p>
+    </ul>
+    {% endfor %}
+</body>
+</html>

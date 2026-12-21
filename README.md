@@ -88,11 +88,11 @@
 - Detail pages with `get_object_or_404`
 
 **Tasks:**
-- [ ] Create 3 models and run migrations
-- [ ] Insert 20 records using the shell and the admin
-- [ ] Write 15 different ORM queries in the shell (keep a notes file)
-- [ ] Customize admin with `list_display`, search, filters
-- [ ] Build list and detail pages from the DB
+- [x] Create 3 models and run migrations
+- [x] Insert 20 records using the shell and the admin
+- [x] Write 15 different ORM queries in the shell (keep a notes file)
+- [x] Customize admin with `list_display`, search, filters
+- [x] Build list and detail pages from the DB
 
 **Projects:**
 1. Blog (Post model, list page, detail page by slug)
