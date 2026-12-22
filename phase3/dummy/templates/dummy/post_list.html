@@ -10,11 +10,13 @@
     {% for p in posts %}
     <ul>
         <strong>
-            <li>{{p.title}}</li>
+            <a href="{% url 'post_details' p.slug %}">
+                <li>{{p.title}}</li>
+            </a>
         </strong>
         <p>{{p.body}}</p>
         <p>{{p.views}}</p>
-        <p>{{p.created_at}}</p>
+        <p>{{p.created_at | date:"M d, Y"}}</p>
     </ul>
     {% endfor %}
 </body>

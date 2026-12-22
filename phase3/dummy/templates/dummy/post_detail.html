@@ -1,0 +1,12 @@
+<!doctype html>
+<html>
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="max-w-2xl mx-auto p-6">
+  <a href="{% url 'post_list' %}" class="text-sm text-blue-600">← Back</a>
+  <h1 class="text-2xl font-bold mt-3">{{ post.title }}</h1>
+  <p class="text-sm text-gray-500 mb-4">{{ post.created_at|date:"M d, Y" }}</p>
+  <p class="whitespace-pre-line">{{ post.body }}</p>
+</body>
+</html>

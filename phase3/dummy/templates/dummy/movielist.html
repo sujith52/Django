@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie list html page </title>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
+</head>
+<body>
+    <div>
+        <h1>the movies of the sujith that loves !</h1>
+        <form method="get">
+            <input type="text" name="q" value="{{q}}" placeholder="search movie by title">
+            <select name="genre" >
+                <option value="">All genres</option>
+                {% for g in genres %}
+                    <option value="{{g.id}}">{g.name}</option>
+                {% endfor %}
+            </select>
+
+            <button> Filter
+                {% if q or selected_genre %}
+                    <a href="{% url 'movie_list' %}">Reset</a>
+                {% endif %}
+            </button>
+        </form>
+    </div>
+    <div>
+        {% for i in items %}
+            <h4>{{i.title}}</h4>
+            <p>{{i.kind}}</p>
+            {% if i.genre %}
+                <p>{{i.genre.name}}</p>
+            {% endif %}
+            {% if i.year %}
+                <p>{{i.year}}</p>
+            {% endif %}
+            {% if i.notes %}
+                <p>{{i.notes}}</p>
+            {% endif %}
+            {% empty %}
+                <p>No matching items bro !</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
